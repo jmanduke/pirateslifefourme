@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pirate Party Packing Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8d 50%, #1e3a5f 100%);
+            background-attachment: fixed;
+            padding: 15px;
+            max-width: 1800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        body::before {
+            content: '🏴‍☠️';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60em;
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '⚓ ☠️ 🗺️ ⚓ ☠️ 🗺️ ⚓ ☠️ 🗺️ ⚓ ☠️ 🗺️ ⚓ ☠️ 🗺️';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            font-size: 3em;
+            text-align: center;
+            padding: 20px;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .reset-container {
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reset-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .reset-btn:hover {
+            background-color: #c82333;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bag-box {
+            background-color: rgba(227, 242, 253, 0.92);
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .large-item-box {
+            background-color: rgba(255, 243, 224, 0.92);
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .box-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            border-bottom: 2px solid currentColor;
+            padding-bottom: 5px;
+        }
+
+        .bag-box .box-title {
+            color: #1565c0;
+        }
+
+        .large-item-box .box-title {
+            color: #e65100;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .checklist-item:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 8px;
+            margin-top: 2px;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #1a1a1a;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .checklist-item.checked label {
+            color: #999;
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .run-of-show {
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .run-of-show h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .day-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            background-color: rgba(241, 248, 244, 0.8);
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .day-section h3 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+
+        .day-section p {
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            font-size: 0.95em;
+        }
+
+        .day-section ul {
+            margin-left: 20px;
+            margin-top: 6px;
+        }
+
+        .day-section li {
+            margin-bottom: 4px;
+            line-height: 1.4;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 1400px) {
+            .checklist-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .checklist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checklist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🏴‍☠️ Pirate Party Packing Checklist</h1>
+    
+    <div class="reset-container">
+        <button class="reset-btn" onclick="resetAllCheckboxes()">Reset All Checkboxes</button>
+    </div>
+
+    <div class="checklist-grid">
+        <!-- BAG #1: Tableware & Service Items -->
+        <div class="bag-box">
+            <div class="box-title">BAG #1: Tableware & Service</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="plates">
+                <label for="plates">96 plates (pirate-themed, 4 packs)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="cups">
+                <label for="cups">96 cups (pirate-themed, 4 packs)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="napkins">
+                <label for="napkins">96 napkins (pirate-themed, 4 packs)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="forks">
+                <label for="forks">96 forks</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="spoons">
+                <label for="spoons">96 spoons</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="serving-spoons-cc">
+                <label for="serving-spoons-cc">Plastic serving spoons for cream cheese</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="serving-spoons-fruit">
+                <label for="serving-spoons-fruit">Plastic serving spoons for fruit</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="plastic-knives">
+                <label for="plastic-knives">Plastic knives for cream cheese</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="serving-utensils">
+                <label for="serving-utensils">Serving utensils</label>
+            </div>
+        </div>
+
+        <!-- BAG #2: Table Linens & Decorations -->
+        <div class="bag-box">
+            <div class="box-title">BAG #2: Linens & Decorations</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="tablecloths">
+                <label for="tablecloths">3 blue tablecloths</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="netting">
+                <label for="netting">Decorative netting</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="balloon">
+                <label for="balloon">"4" balloon (inflated) with twine</label>
+            </div>
+        </div>
+
+        <!-- BAG #3: Cleaning & Safety Supplies -->
+        <div class="bag-box">
+            <div class="box-title">BAG #3: Cleaning & Safety</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="trash-bags">
+                <label for="trash-bags">Trash bags</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="paper-towels">
+                <label for="paper-towels">Paper towels</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="wet-wipes">
+                <label for="wet-wipes">Wet wipes</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="paper-bags">
+                <label for="paper-bags">Paper bags</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="hand-sanitizer">
+                <label for="hand-sanitizer">Hand sanitizer pump bottle</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="sunscreen">
+                <label for="sunscreen">Sunscreen pump</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="aluminum-foil">
+                <label for="aluminum-foil">Aluminum foil</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="plastic-wrap">
+                <label for="plastic-wrap">Plastic wrap</label>
+            </div>
+        </div>
+
+        <!-- BAG #4: Snack Bowls & Individual Snacks -->
+        <div class="bag-box">
+            <div class="box-title">BAG #4: Snack Bowls & Snacks</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="acrylic-bowls">
+                <label for="acrylic-bowls">4 acrylic snack bowls</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="pirates-booty">
+                <label for="pirates-booty">Pirate's Booty individual bags</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="goldfish">
+                <label for="goldfish">Goldfish individual bags</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="veggie-straws">
+                <label for="veggie-straws">Veggie straws individual bags</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="yogurt-pouches">
+                <label for="yogurt-pouches">Yogurt pouches (Stonyfield boxes)</label>
+            </div>
+        </div>
+
+        <!-- BAG #5: Party Essentials -->
+        <div class="bag-box">
+            <div class="box-title">BAG #5: Party Essentials</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="candles">
+                <label for="candles">Candles</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="matches">
+                <label for="matches">Matches/Lighter</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="speaker">
+                <label for="speaker">Bluetooth speaker (little black one - charged)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="bubble-wands">
+                <label for="bubble-wands">Bubble wands</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="scotch-tape">
+                <label for="scotch-tape">Scotch tape</label>
+            </div>
+        </div>
+
+        <!-- BAG #6: Party Favor Bags -->
+        <div class="bag-box">
+            <div class="box-title">BAG #6: Party Favor Bags</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="party-favors">
+                <label for="party-favors">Pre-packed party favor bags (with yo-yos and other favors)</label>
+            </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="large-item-box">
+            <div class="box-title">DRINKS (Bulk Containers)</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="spindrift">
+                <label for="spindrift">Spindrift grapefruit (2-3 variety packs)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="water-mini">
+                <label for="water-mini">Water bottles - mini for kids (1-2 cases)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="water-large">
+                <label for="water-large">Water bottles - regular/large for adults (1-2 cases)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="juice-boxes">
+                <label for="juice-boxes">Juice boxes - Honest Kids (2-3 cases, 40-50 boxes)</label>
+            </div>
+        </div>
+
+        <!-- RING TOSS GAME -->
+        <div class="large-item-box">
+            <div class="box-title">RING TOSS GAME</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="ring-toss-trifold">
+                <label for="ring-toss-trifold">Tri-fold board</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="ring-toss-rings">
+                <label for="ring-toss-rings">Rings</label>
+            </div>
+        </div>
+
+        <!-- WALK THE PLANK -->
+        <div class="large-item-box">
+            <div class="box-title">WALK THE PLANK</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="plank">
+                <label for="plank">Wooden plank</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="rope">
+                <label for="rope">Rope</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="cinder-blocks">
+                <label for="cinder-blocks">Cinder blocks</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="shark-fins">
+                <label for="shark-fins">Pretend shark fins (homemade cutouts)</label>
+            </div>
+        </div>
+
+        <!-- SHARK BALL TOSS -->
+        <div class="large-item-box">
+            <div class="box-title">SHARK BALL TOSS</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="shark-board">
+                <label for="shark-board">Shark poster board</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="kiddie-pool">
+                <label for="kiddie-pool">Kiddie pool</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="playpen">
+                <label for="playpen">Baby playpen supports</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="bag-of-balls">
+                <label for="bag-of-balls">Bag of balls</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="shark-buckets">
+                <label for="shark-buckets">Shark buckets</label>
+            </div>
+        </div>
+
+        <!-- JAIME - FRIDAY MORNING -->
+        <div class="large-item-box">
+            <div class="box-title">JAIME - FRIDAY MORNING</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="tables">
+                <label for="tables">Tables</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="chairs">
+                <label for="chairs">Chairs</label>
+            </div>
+        </div>
+
+        <!-- SATURDAY MORNING - LOAD FROM HOME -->
+        <div class="large-item-box">
+            <div class="box-title">SATURDAY MORNING - Load from Home</div>
+            <div class="checklist-item">
+                <input type="checkbox" id="bagels">
+                <label for="bagels">Multiple bags of bagels (75 total, sliced)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="cream-cheese">
+                <label for="cream-cheese">3-4 tubs cream cheese from Costco (opened, serving knives ready)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="fresh-fruit">
+                <label for="fresh-fruit">2 bowls of fresh fruit (watermelon, grapes, strawberries, clementines - prepped)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="cupcakes">
+                <label for="cupcakes">70 cupcakes with treasure (12 vanilla allergen-free, 11 homemade chocolate, rest store-bought)</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- RUN OF SHOW -->
+    <div class="run-of-show">
+        <h2>📅 Run of Show</h2>
+        
+        <div class="day-section">
+            <h3>THURSDAY NIGHT</h3>
+            <p><strong>Justin drives to Seders' garage:</strong></p>
+            <ul>
+                <li>All 6 bags (Bags #1-6)</li>
+                <li>All drink cases (Spindrift, waters, juice boxes)</li>
+                <li>Ring Toss game supplies</li>
+                <li>Walk the Plank supplies</li>
+                <li>Shark Ball Toss supplies</li>
+            </ul>
+        </div>
+
+        <div class="day-section">
+            <h3>FRIDAY MORNING</h3>
+            <p><strong>Jaime drives to Seders' garage:</strong></p>
+            <ul>
+                <li>Tables</li>
+                <li>Chairs</li>
+            </ul>
+        </div>
+
+        <div class="day-section">
+            <h3>SATURDAY MORNING</h3>
+            <p><strong>Load perishables at home:</strong></p>
+            <ul>
+                <li>Bagels (multiple bags, sliced)</li>
+                <li>Cream cheese (3-4 tubs, opened with serving knives)</li>
+                <li>Fresh fruit bowls (2 bowls, prepped)</li>
+                <li>Cupcakes (70 total)</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Pick up from Seders' + drive to venue (SINGLE TRIP):</strong></p>
+            <ul>
+                <li>All 6 bags</li>
+                <li>All drink cases</li>
+                <li>All activity supplies (3 games)</li>
+                <li>Tables and chairs</li>
+                <li>Perishables from home</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            
+            // Load saved states
+            checkboxes.forEach(function(checkbox) {
+                const savedState = localStorage.getItem(checkbox.id);
+                if (savedState === 'true') {
+                    checkbox.checked = true;
+                    checkbox.closest('.checklist-item').classList.add('checked');
+                }
+                
+                // Add change event listener
+                checkbox.addEventListener('change', function() {
+                    const item = this.closest('.checklist-item');
+                    if (this.checked) {
+                        item.classList.add('checked');
+                        localStorage.setItem(this.id, 'true');
+                    } else {
+                        item.classList.remove('checked');
+                        localStorage.setItem(this.id, 'false');
+                    }
+                });
+            });
+        });
+
+        // Reset all checkboxes
+        function resetAllCheckboxes() {
+            if (confirm('Are you sure you want to reset all checkboxes? This cannot be undone.')) {
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(function(checkbox) {
+                    checkbox.checked = false;
+                    checkbox.closest('.checklist-item').classList.remove('checked');
+                    localStorage.removeItem(checkbox.id);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
